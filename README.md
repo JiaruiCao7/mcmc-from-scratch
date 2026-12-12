@@ -2,7 +2,7 @@
 
 How much information do 10,000 draws contain? Start with independent samples, then examine what changes when the next draw depends on the current state.
 
-[Study log](PROGRESS.md) · [Start with inverse sampling](notebooks/01_inverse_transform.ipynb)
+[Project milestones](PROGRESS.md) · [Notebooks](notebooks) · [Experiment results](results/tables)
 
 Use Python 3.12. Run these commands in the repository root.
 
@@ -12,7 +12,7 @@ python -m pytest -q
 python -m jupyterlab
 ```
 
-Open the numbered notebooks in order. Each resets its own random seed.
+Notebooks 01–08 run with the included experiment tables. Before running 09, fetch the [NHANES inputs](data/README.md) with `python -m data.download`. Notebook 10 reads the saved model summaries.
 
 ![Empirical exponential densities against the exact curve](results/figures/waiting.png)
 
