@@ -2,7 +2,7 @@ import numpy as np
 
 
 def gibbs(rng, rho, initial, draws=10000, warmup=2000):
-    """One sweep updates both coordinates of a standard bivariate Gaussian."""
+    """Update X given Y, then Y given the new X. Both marginal distributions are standard normal."""
     if not abs(rho) < 1:
         raise ValueError("Need a nonsingular covariance")
     x, y = np.asarray(initial).T

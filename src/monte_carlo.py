@@ -7,7 +7,7 @@ def estimate(values):
 
 
 def integral_errors(rng, sizes, repeats=200):
-    """Repeated estimates of integral exp(-x²) on [0,1]."""
+    """Yield the sample size and RMSE for repeated estimates of the integral of exp(-x²) on [0, 1]."""
     from math import erf, sqrt, pi
 
     truth = sqrt(pi) * erf(1) / 2

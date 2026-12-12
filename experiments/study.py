@@ -40,7 +40,7 @@ def designs():
 
 
 def study():
-    # Ten independent blocks of four chains, evaluated together for speed.
+    # Run 40 chains together, then calculate diagnostics for each group of four.
     for group, setting, method, dim, width, density in designs():
         rng = np.random.default_rng(731)
         initial = rng.normal(size=(40,dim))

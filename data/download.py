@@ -1,4 +1,4 @@
-"""Fetch the two pinned public CSV files and check both before installation."""
+"""Check both NHANES files against the pinned checksums before saving either download."""
 from urllib.request import urlopen
 from src.bayesian_logistic import ROOT, FILES
 import hashlib

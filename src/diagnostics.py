@@ -3,7 +3,7 @@ import numpy as np
 
 
 def metrics(x):
-    """Diagnostics for one scalar estimand, in chain by draw order."""
+    """Summarise one scalar across chains. Each row is a chain, each column a draw."""
     if np.any(np.ptp(x, axis=1) == 0):
         return dict(rhat=np.nan, bulk=np.nan, tail=np.nan, mcse=np.nan, lag1=np.nan)
     centered = x - x.mean(axis=1, keepdims=True)

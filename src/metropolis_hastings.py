@@ -33,6 +33,6 @@ def metropolis(rng, log_density, propose, initial, draws=10000, warmup=2000):
         state[move] = candidate[move]
         logp[move] = proposed[move]
         if i >= 0:
-            samples[i] = state  # Rejections retain their full residence time.
+            samples[i] = state  # Record the current state even when the proposal is rejected.
             accepted += move
     return samples.swapaxes(0, 1), accepted / draws

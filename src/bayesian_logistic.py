@@ -1,4 +1,4 @@
-"""Complete-case, unweighted association model for the published study cohort."""
+"""Unweighted logistic regression for NHANES participants with complete records."""
 from pathlib import Path
 import hashlib
 
@@ -37,6 +37,7 @@ def design():
 
 
 def fit_mh(X, y, fit, width):
+    """Use width as the prior SD for each slope. The MLE covariance sets the proposal shape."""
     rng = np.random.default_rng(124)
     factor = np.linalg.cholesky(fit.cov_params())
     center = np.array([-3.,0.,0.,0.])
@@ -77,6 +78,7 @@ def summarize(draws, method, width):
 
 
 def predictive(X, draws):
+    """Compare simulated case counts at the observed covariates before and after fitting."""
     rng = np.random.default_rng(91)
     prior = rng.normal([-3,0,0,0],[2,1,1,1],size=(1000,4))
     for name, sample in [('prior',prior), ('posterior',draws[:,::40].reshape(-1,4))]:
