@@ -10,6 +10,11 @@ Then I started two chains at each peak. This time, exactly half the draws were a
 
 You can check both runs in [Notebook 08](notebooks/08_mcmc_diagnostics.ipynb). The first column shows every tenth draw. The proportion above zero uses all the retained draws. In the first run, the chains agreed on the part of the distribution they had seen. In the second, the starting points alone accounted for the 50–50 split.
 
+| Report | Read on GitHub | PDF |
+| --- | --- | --- |
+| What went wrong when the chains agreed? | [Experiments with known answers](reports/experimental_study.md) | [9 pages](reports/experimental_study.pdf) |
+| How much BMI does an odds ratio of 1.77 cover? | [Bayesian logistic regression](reports/healthcare_application.md) | [7 pages](reports/healthcare_application.pdf) |
+
 ## How I got to this question
 
 When I first looked at inverse transform sampling, I could follow the algebra. What I couldn’t quite see was why putting a uniform draw through a function would give me an exponential waiting time. One way to see it is to think of the draw as a percentile. If I pick the 90th percentile, what waiting time does that correspond to?
@@ -28,7 +33,7 @@ That’s where the [first notebook](notebooks/01_inverse_transform.ipynb) starts
 
 **When the answer is known.** I varied the proposal scale, correlation, starting points and number of dimensions across 31 settings. For a standard normal target, a proposal standard deviation of 0.01 gave a 99.69% acceptance rate. Across ten runs, the median bulk effective sample size was about **5 out of 40,000**. Increasing the proposal standard deviation to 2.5 brought that figure to about **8,981**. [Experiment report](reports/experimental_study.pdf) · [Results by setting](results/tables/study.csv)
 
-**When the answer has to be estimated.** I used the cohort from our [NHANES group project](data/README.md) to fit an unweighted logistic regression for undiagnosed diabetes. I kept the data, likelihood and priors the same and compared the random-walk Metropolis–Hastings implementation with PyMC’s No-U-Turn Sampler (NUTS). All four posterior means agreed to within one combined Monte Carlo standard error in this run. That comparison checks the computation. The model describes associations among the 4,967 participants with complete records. [NHANES report](reports/healthcare_application.pdf)
+**When the answer has to be estimated.** I used the cohort from our [NHANES group project](data/README.md) to fit an unweighted logistic regression for a single HbA1c reading of at least 6.5%. I kept the data, likelihood and priors the same and compared the random-walk Metropolis–Hastings implementation with PyMC’s No-U-Turn Sampler (NUTS). All four posterior means agreed to within one combined Monte Carlo standard error in this run. That comparison checks the computation. The model describes associations among the 4,967 participants with complete records. [NHANES report](reports/healthcare_application.pdf)
 
 ## Running the project
 
